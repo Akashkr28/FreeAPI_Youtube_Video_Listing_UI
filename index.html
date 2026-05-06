@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VideoFeed</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">▶</div>
+        <span class="logo-text">VideoFeed</span>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search videos..." />
+        <span class="search-icon">⌕</span>
+      </div>
+      <div class="header-right">
+        <select id="sort-select">
+          <option value="default">Latest</option>
+          <option value="views">Most Viewed</option>
+          <option value="likes">Most Liked</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main-content">
+    <!-- Stats bar -->
+    <div class="stats-bar" id="stats-bar" style="display:none;">
+      <span id="stats-text"></span>
+    </div>
+
+    <!-- Error -->
+    <div id="error-box" class="error-box" style="display:none;">
+      <p>⚠ Failed to load videos. Please try again.</p>
+      <button onclick="fetchVideos()">Retry</button>
+    </div>
+
+    <!-- Skeleton Loader -->
+    <div class="video-grid" id="skeleton-grid">
+      <div class="skeleton-card" aria-hidden="true"><div class="skel-thumb"></div><div class="skel-line w80"></div><div class="skel-line w50"></div><div class="skel-line w60"></div></div>
+      <div class="skeleton-card" aria-hidden="true"><div class="skel-thumb"></div><div class="skel-line w80"></div><div class="skel-line w50"></div><div class="skel-line w60"></div></div>
+      <div class="skeleton-card" aria-hidden="true"><div class="skel-thumb"></div><div class="skel-line w80"></div><div class="skel-line w50"></div><div class="skel-line w60"></div></div>
+      <div class="skeleton-card" aria-hidden="true"><div class="skel-thumb"></div><div class="skel-line w80"></div><div class="skel-line w50"></div><div class="skel-line w60"></div></div>
+      <div class="skeleton-card" aria-hidden="true"><div class="skel-thumb"></div><div class="skel-line w80"></div><div class="skel-line w50"></div><div class="skel-line w60"></div></div>
+      <div class="skeleton-card" aria-hidden="true"><div class="skel-thumb"></div><div class="skel-line w80"></div><div class="skel-line w50"></div><div class="skel-line w60"></div></div>
+    </div>
+
+    <!-- Videos Grid -->
+    <div class="video-grid" id="video-grid" style="display:none;"></div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination" style="display:none;">
+      <button id="prev-btn" onclick="changePage(-1)">← Prev</button>
+      <span id="page-info"></span>
+      <button id="next-btn" onclick="changePage(1)">Next →</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
